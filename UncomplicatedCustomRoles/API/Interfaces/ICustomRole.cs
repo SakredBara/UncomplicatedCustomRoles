@@ -67,6 +67,8 @@ namespace UncomplicatedCustomRoles.API.Interfaces
 
         public abstract float SpawnHintDuration { get; set; }
 
+        public abstract float SpawnHintPosition { get; set; }
+
         public abstract Dictionary<ItemCategory, sbyte> CustomInventoryLimits { get; set; }
 
         public abstract List<ItemType> Inventory { get; set; }

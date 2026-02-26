@@ -31,6 +31,10 @@ using Footprinting;
 using InventorySystem;
 using LabApi.Events.Arguments.ServerEvents;
 using LabApi.Features.Permissions;
+using RueI.API;
+using RueI.API.Elements;
+using RueI.API.Elements.Enums;
+using RueI.Utils;
 using UncomplicatedCustomRoles.API.Features.Controllers;
 using UncomplicatedCustomRoles.Events;
 
@@ -41,6 +45,8 @@ namespace UncomplicatedCustomRoles.Manager
 {
     internal class SpawnManager
     {
+        private static readonly Tag SpawnHintTag = new("spawn_hint");
+
         public static readonly IReadOnlyDictionary<string, string> colorMap = new Dictionary<string, string>()
         {
             { "pink", "#FF96DE" },
@@ -271,7 +277,10 @@ namespace UncomplicatedCustomRoles.Manager
                 }
 
                 if (Role.SpawnHint != string.Empty)
-                    Player.SendHint(Role.SpawnHint, Role.SpawnHintDuration);
+                {
+                    var spawnHintElement = new BasicElement(Role.SpawnHintPosition, Role.SpawnHint);
+                    RueDisplay.Get(Player).Show(SpawnHintTag, spawnHintElement, Role.SpawnHintDuration);
+                }
 
                 Triplet<string, string, bool>? Badge = null;
                 if (Role.BadgeName is not null && Role.BadgeName.Length > 1 && Role.BadgeColor is not null && Role.BadgeColor.Length > 2)

@@ -32,7 +32,7 @@ namespace UncomplicatedCustomRoles
 
         public override string Description => "Customize your SCP:SL server with Custom Roles!";
 
-        public override string Author => "FoxWorn3365, Dr.Agenda, MedveMarci";
+        public override string Author => "FoxWorn3365, Dr.Agenda, MedveMarci, RueI Version by Sakred_";
 
         public override Version Version { get; } = new(9, 3, 1, 0);
 

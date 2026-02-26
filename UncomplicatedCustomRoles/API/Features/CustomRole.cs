@@ -181,6 +181,11 @@ namespace UncomplicatedCustomRoles.API.Features
         public virtual float SpawnHintDuration { get; set; } = 5;
 
         /// <summary>
+        /// Gets or sets hint position
+        /// </summary>
+        public virtual float SpawnHintPosition { get; set; } = 0;
+
+        /// <summary>
         /// Gets or sets the custom inventory limits to override the default ones
         /// </summary>
         public virtual Dictionary<ItemCategory, sbyte> CustomInventoryLimits { get; set; } = new();

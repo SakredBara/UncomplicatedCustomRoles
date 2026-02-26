@@ -81,6 +81,8 @@ namespace UncomplicatedCustomRoles.Compatibility.PreviousVersionRoles
 
         public virtual float SpawnHintDuration { get; set; } = 5;
 
+        public virtual float SpawnHintPosition { get; set; } = 0;
+
         public virtual Dictionary<ItemCategory, sbyte> CustomInventoryLimits { get; set; } = new();
 
         public virtual List<ItemType> Inventory { get; set; } = new()
@@ -135,6 +137,7 @@ namespace UncomplicatedCustomRoles.Compatibility.PreviousVersionRoles
                 SpawnBroadcastDuration = SpawnBroadcastDuration,
                 SpawnHint = SpawnHint,
                 SpawnHintDuration = SpawnHintDuration,
+                SpawnHintPosition = SpawnHintPosition,
                 CustomInventoryLimits = CustomInventoryLimits,
                 Inventory = Inventory,
                 CustomItemsInventory = CustomItemsInventory,
